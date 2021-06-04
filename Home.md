@@ -48,7 +48,7 @@ Il y a d'autres modification mineure que l'on peut noter ici :
 </details>
 
 <details>
-<summary>Anglais</summary>
+<summary>English</summary>
 
 Here, you can find many information about the mod !
 
