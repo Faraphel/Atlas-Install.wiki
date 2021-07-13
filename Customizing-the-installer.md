@@ -129,3 +129,39 @@ For every file that end with _E.szs in GAME_DIRECTORY/files/Scene/UI/, they will
 
 Note: for the moment, installer file path should not have directory.
 
+## ./convert_file.json
+If you need to convert file to a specific format before replacing them in game file, you need to use this file.
+Syntax : 
+```
+{
+  "img": {
+    "<image_file>": "<format and compression>",
+    ...
+  }
+}
+```
+image_file is a file inside ./file/ directory, format and compression is the compression used. image_file last extension will be removed after conversion.
+
+example : 
+```
+{
+  "img": {
+    "savebanner.tpl.png": "TPL.RGB565",
+    "ct_icons.tpl.png": "TPL.CMPR"
+  }
+}
+```
+this will convert ./file/savebanner.tpl.png to ./file/savebanner.tpl with RGB565 compression, and convert ./file/ct_icons.tpl.png to ./file/ct_icons.tpl with CMPR compression.
+
+## ./file/lpar-default.txt
+This file is used to define some game parameter such a speed-o-meter, thundercould effect duration, ... see [LPAR (File Format)](http://wiki.tockdom.com/wiki/LPAR#use)
+
+## ./file/img_desc/
+This directory is used by the installer to create custom "boot wiimote warning" image.
+see ./source/patch_img_desc.py
+
+## ./source/definition.py
+This file is a part of the source code, you can change GITHUB_REPOSITORY variable to your fork so that the installer check for update on your fork, and download track from your fork.
+
+## ./version
+This is a json-like file where you can find the installer version, his latest version download link and the updater link.
