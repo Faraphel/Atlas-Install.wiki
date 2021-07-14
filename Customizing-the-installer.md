@@ -26,7 +26,7 @@ TRACK_STRUCT = {
 - Avoid more than one ' in the track name 
 - Music and special slot can be written in the "T11", "137" or "gPB" format
 - "new" should be false only is the map is a track from Nintendo 
-- "_" in track name will be replaced by empty string
+- "_" in track name will be replaced by a space in the game, but it will be used to find track in ./file/Track-WU8 directory.
 - Score can be between 1 and 3 stars, anything below or egal to 0 will show no star.
 - Warning can be 0, 1 or 2. 0 is normal, 1 is minor bug (star will be orange), 2 is major bug (star will be red)
 - You can put anything in the note section : the track version, lag, error, missing texture, ...
@@ -36,14 +36,13 @@ TRACK_STRUCT = {
 ***
 
 ### ct_config.json structure
-the ct_config.json structure is the following : 
+the ct_config structure is the following : 
 ```
 {
   "version": "<mod version>",
   "cup": {
     "0": {
        "name": "<Cup Name>", 
-       "locked": true,
        "courses": {
          "0": TRACK_STRUCT,
          "1": TRACK_STRUCT,
