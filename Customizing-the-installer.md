@@ -42,8 +42,9 @@ the ct_config structure is the following :
   "version": "<mod version>",
   "cup": {
     "0": {
+       "locked": false,
        "name": "<Cup Name>", 
-       "courses": {
+       "tracks": {
          "0": TRACK_STRUCT,
          "1": TRACK_STRUCT,
          "2": TRACK_STRUCT,
@@ -64,6 +65,7 @@ with TRACK_STRUCT being the structure of a track, see above.
 - version is the mod version
 - "cup" section is to define track in a specific order, in specific cup.
 - "track_list" section is to define track without specific cup, just add a track in the list and it will be available in the mod. If a automatically generated cup isn't full, empty track named "_" will fill the empty slot.
+- "locked" is used by the installer to know if these tracks need to be ignored in the CTFILE.txt (default track and wiimm cup)
 
 for every TRACK_STRUCT, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the ./file/Track-WU8/ folder. For the program to find your track, you have to rename the file : PREFIX TRACK_NAME SUFFIX.wu8 (if prefix or suffix isn't used, ignore them and the space next to it.)
 
