@@ -12,7 +12,7 @@ TRACK_STRUCT = {
   "special": "<special slot>", 
   "new": (boolean) <is this track new ?> , 
   "author": "<track creator(s)>", 
-  "since_version": "<mod version this the track is here>", 
+  "since_version": "<mod version since the track is here>", 
   "sha1": "<track sha1>",
   "score": (int) <track score>,
 
