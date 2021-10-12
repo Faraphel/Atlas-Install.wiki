@@ -82,9 +82,9 @@ If a cup don't have icon (for example there is no 245.png for the cup 246), a de
 This file contains information about which "subfile" should be replaced in the game. "fs" stand for File Structure.
 
 You can define which game file should be replaced by which installer file. Syntax : 
-- `"\<game file path\>": "\<installer file path\>"` -> game file will be replaced by the installer file (in the ./file/ directory)
-- `"\<game directory path\>": "\<installer file path\>"` -> the file in the game directory with the same name as the installer file will be replaced by it.
-- `"\<game file path\>.szs": { "\<szs file path\>": "\<installer file\>", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the installer file. You can use "game file path" or "game directory path" syntax inside 
+- `"<game file path>": "<installer file path>"` -> game file will be replaced by the installer file (in the ./file/ directory)
+- `"<game directory path>": "<installer file path>"` -> the file in the game directory with the same name as the installer file will be replaced by it.
+- `"<game file path>.szs": { "<szs file path>": "<installer file>", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the installer file. You can use "game file path" or "game directory path" syntax inside 
 
 example 1 : 
 ```
