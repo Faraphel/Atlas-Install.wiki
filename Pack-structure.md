@@ -1,8 +1,8 @@
 # Using MKWF-Install for your own project
-If you want to use this program for your own mod, there's no problem ! You can create your own Pack with this tutorial.
-This tutorial can seem complex, don't hesitate to look at 
+If you want to use this program for your own mod, there's no problem ! You can use this page to find how Pack work.
+This page can seem complex at first, don't hesitate to look at 
 [the structure used by MKWFaraphel](https://github.com/Faraphel/MKWF-Install/tree/dev/Pack/MKWFaraphel) 
-to better understand  or ask on the discord help.
+to better understand or ask on the discord help.
 
 ## CT_Config
 `./<PACK>/ct_config.json` is one of the most important file in the project : it contains information about the mod version and all the tracks.
