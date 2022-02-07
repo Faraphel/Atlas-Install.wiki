@@ -66,7 +66,6 @@ Example with the cup "Switch1" from MKWFaraphel:
 ```json
 {
     "name":"Switch1",
-    "locked":false,
     "tracks":[
         {
             "name":"Excitebike adventure",
@@ -79,8 +78,8 @@ If the cup is not full (tracks list is less than 4 tracks) than it will be fille
 
 ***
 
-### ct_config.json structure
-the ct_config structure is the following : 
+### CT_Config structure
+`./<PACK>/ct_config.json` structure is the following : 
 ```python
 CTCONFIG_STRUCTURE = {
   "version": (string) mod's version,
@@ -110,19 +109,19 @@ for every TRACK_STRUCTURE, you have to place the tracks file in the .wu8 format 
 
 ## cup_icons
 If you want to have custom cup icon, put them in the cup's icons.
-The default cup use mushroom.png, shell.png, flower.png, banana.png, star.png, leaf.png, special.png and lightning.png.
-The random cup use random.png
-For your own cup, use the name you gave them in their definition followed by .png
+- The default cup use mushroom.png, shell.png, flower.png, banana.png, star.png, leaf.png, special.png and lightning.png.
+- The random cup use random.png
+- For your own cup, use the name you gave them in their definition followed by .png
 
 If a cup don't have icon (for example there is no Switch.png for the Switch cup), a default track icon will be generated with the font [Super Mario 256](https://www.dafont.com/fr/super-mario-256.font)
 
-## ./file_structure.json
-This file contains information about which "subfile" should be replaced in the game.
+## File Structure
+`./<PACK>/file_structure.json` contains information about which "subfile" should be replaced in the game.
 
-You can define which game file should be replaced by which installer file. Syntax : 
-- `"game file path": "installer file path"` -> game file will be replaced by the installer file (in the ./file/ directory)
-- `"game directory path": "installer file path"` -> the file in the game directory with the same name as the installer file will be replaced by it.
-- `"game file path.szs": { "szs file path": "installer file", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the installer file. You can use "game file path" or "game directory path" syntax inside 
+You can define which game file should be replaced by which pack's file. Syntax : 
+- `"game file path": "pack's file path"` -> game file will be replaced by the pack file (relative to the `./<PACK>/file/` directory)
+- `"game directory path": "pack's file path"` -> the file in the game directory with the same name as the pack file will be replaced by it.
+- `"game file path.szs": {"szs file path": "pack's file", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the pack file.
 
 example 1 : 
 ```
@@ -131,7 +130,7 @@ example 1 :
   ...
 }
 ```
-This mean that GAME_DIRECTORY/files/Boot/savebanner.tpl will be replaced by INSTALLER_DIR/file/savebanner.tpl
+This mean that `GAME_DIRECTORY/files/Boot/savebanner.tpl` will be replaced by `./<PACK>/file/savebanner.tpl`
 
 example 2 : 
 ```
@@ -143,7 +142,7 @@ example 2 :
   ...
 }
 ```
-This mean that GAME_DIRECTORY/files/Race/Common.szs will be extracted, and inside it ./itemBoxNiseRtpa.brres will be replaced by INSTALLER_DIR/file/itemBoxNiseRtpa.brres, and ./Effect/RKRace.breff will be replaced by INSTALLER_DIR/file/RKRace.breff
+This mean that `GAME_DIRECTORY/files/Race/Common.szs` will be extracted, and inside it `./itemBoxNiseRtpa.brres` will be replaced by `./<PACK>/file/itemBoxNiseRtpa.brres`, and `./Effect/RKRace.breff` will be replaced by `./<PACK>/file/RKRace.breff`
 
 example 3 : 
 ```
@@ -151,8 +150,9 @@ example 3 :
   "thp/*/*.thp": "video.thp",
   ...
 }
+```
 
-This is a python glob selector, * mean any "file / directory". This will replace all file in all directory in GAME_DIRECTORY/files/thp/ by the file video.thp
+This is a python glob selector, * mean any "file / directory". This will replace all file in all directory in `GAME_DIRECTORY/files/thp/` by the file `./<PACK>/file/video.thp`
 
 example 4 : 
 ```
@@ -163,8 +163,9 @@ example 4 :
   },
   ...
 }
+```
  
-For every file that end with _E.szs in GAME_DIRECTORY/files/Scene/UI/, they will be extracted and then /message/Common.bmg will be replaced by ./file/Common_E.bmg, and /message/Menu.bmg by Menu_E.bmg.
+For every file that end with _E.szs in `GAME_DIRECTORY/files/Scene/UI/`, they will be extracted and then `/message/Common.bmg` will be replaced by `./<PACK>/file/Common_E.bmg`, and `/message/Menu.bmg` by `./<PACK>/file/Menu_E.bmg`.
 
 Note: for the moment, installer file path should not have directory.
 
@@ -190,12 +191,33 @@ PROCESS_BMG_STRUCTURE = {
 }
 ```
 
-## img generator
+## image generator
 You can also generate some simple image with the images generator :
 ```python
 PROCESS_IMGLAYER_STRUCTURE = {
   "type": ("image" | "text" | "color") type of the layer
-  <TODO>
+  
+  # if type is color
+  "color": (list of int) [default: (0, 0, 0)] color to fill,
+  "x_start": (0 <= float =< 1) x1 of the rectangle to fill (in percent of the total x),
+  "y_start": (0 <= float =< 1) y1 of the rectangle to fill (in percent of the total y),
+  "x_end": (0 <= float =< 1) x2 of the rectangle to fill (in percent of the total x),
+  "y_end": (0 <= float =< 1) y2 of the rectangle to fill (in percent of the total y),
+
+  # if type is image
+  "path": (string) path to the image (relative to `./<PACK>/file/`)
+  "x_start": (0 <= float =< 1) x start for the image (in percent of the total x),
+  "y_start": (0 <= float =< 1) y start for the image (in percent of the total y),
+  "x_end": (0 <= float =< 1) x end for the image (in percent of the total x),
+  "y_end": (0 <= float =< 1) y end for the image (in percent of the total y),
+  
+  # if type is text
+  "font": (string) path to the font (relative to `./<PACK>/file/`),
+  "text_size": (0 <= float =< 1) [default: 10] size of the font (in percent of the total y),
+  "color": (list of int) [default: 255] text's color,
+  "text": (string) [default: "<Missing text>"] text to show,
+  "x": (0 <= float =< 1) x start for the text (in percent of the total x),
+  "y": (0 <= float =< 1) y start for the text (in percent of the total y)
 }
 
 PROCESS_IMGGENERATOR_STRUCTURE = {
@@ -208,8 +230,67 @@ PROCESS_IMGGENERATOR_STRUCTURE = {
 ```
 Note : all image generator are associated to the result image path in the ./file_process.json file
 
-## ./file_process.json
-Here how everything assemble in the file_process.json file :
+Example with MKWFaraphel : 
+```json
+"/generated/strapA_16_9_832x456ge.png": {
+    "width": 832,
+    "height": 456,
+    "format": "RGB",
+    "color": [0, 0, 0],
+    "layers": [
+        {"type": "image", "path": "/specific/bootscreen-base.png"},
+        {"type": "text", "x": 0.01, "y": 0.00, "text": "Mario Kart Wii - Faraphel", "text_size": 0.04, "color": [100, 100, 100], "font": "/specific/CenturyGothicBold.ttf"}
+    ]
+}
+```
+
+## image encoding
+To make image edition easier, the installer allow you to automatically encode an image, it simply need to be declared by :
+```python
+PROCESS_IMGENCODE_STRUCTURE = {
+  "format": (string) encoding format for the image (TEX.RGB565, TPL.CMPR, ...)
+  "dest": (string) output path for the image
+}
+```
+(in file_process.json, a value corresponding to the file to convert is associated with this dictionnary)
+
+Example with MKWFaraphel : 
+```json
+{
+    "/essentials/tt_hatena_64x64.tpl.png": {"format": "TPL.RGB5A3", "dest": "/generated/%N"},
+    "/specific/tt_obi_bottom_curve_000.tpl.png": {"format": "TPL.RGB5A3", "dest": "/generated/%N"},
+    "/specific/tt_obi_bottom_left_000.tpl.png": {"format": "TPL.RGB5A3", "dest": "/generated/%N"}
+}
+```
+(the %N used in dest mean the same file name without the extension)
+
+## Placement
+you can change the placement of important directory in this section : 
+```python
+"placement": {
+    "ct_icons": (string) output of the generated ct_icons.tpl file,
+    "bmg_patch_dir": (string) output of the generated bmg file,
+    "cup_icon_dir": (string) directory containing all the seperated cup icons,
+    "lecode_bin_dir": (string) directory containing the lecode-???.bin files,
+    "lpar_dir": (string) directory containing the lpar definitions,
+    "track_dir": (string) directory containing the wu8 tracks
+  }
+```
+
+Example from MKWFaraphel : 
+```json
+"placement": {
+    "ct_icons": "/generated/ct_icons.tpl.png",
+    "bmg_patch_dir": "/generated/",
+    "cup_icon_dir": "/cup_icon/",
+    "lecode_bin_dir": "/essentials/",
+    "lpar_dir": "/essentials/",
+    "track_dir": "/Track-WU8/"
+}
+```
+
+## file_process.json
+Here how everything assemble in the `./<PACK>/file_process.json` file :
 Syntax : 
 ```
 {
@@ -219,15 +300,3 @@ Syntax :
   "placement": (dict of directory identifiant associated with their directory path)
 }
 ```
-<TODO>
-
-example : 
-```
-{
-  "img": {
-    "savebanner.tpl.png": "TPL.RGB565",
-    "ct_icons.tpl.png": "TPL.CMPR"
-  }
-}
-```
-this will convert ./file/savebanner.tpl.png to ./file/savebanner.tpl with RGB565 compression, and convert ./file/ct_icons.tpl.png to ./file/ct_icons.tpl with CMPR compression.
