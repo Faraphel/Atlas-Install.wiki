@@ -1,90 +1,128 @@
 # Using MKWF-Install for your own project
-If you want to use this program for your own mod, there's no problem ! You just need to fork the project and read the following instruction.
+If you want to use this program for your own mod, there's no problem ! You can create your own Pack with this tutorial.
 
-## ct_config.json
+## CT_Config
 ./ct_config.json is one of the most important file in the project : it contains information about the mod version and all the tracks.
 
 ### Track Structure
-```
-TRACK_STRUCT = {
-  "name": "<track name>", 
-  "music": "<music slot>", 
-  "special": "<special slot>", 
-  "new": (boolean) <is this track new ?> , 
-  "author": "<track creator(s)>", 
-  "since_version": "<mod version since the track is here>", 
-  "sha1": "<track sha1>",
-  "score": (int) <track score>,
+First, you need to know how track are represented :
+```python
+TRACK_STRUCTURE = {
+  # absolutely needed :
+  "sha1": (string) track's sha1,
 
-  // Optionnal
-  "prefix": "<track prefix>",
-  "suffix": "<track suffix>",
-  "warning": (int) <warning level>,
-  "note": "<note about the track>"
+  # recommanded :
+  "name": (string) [default: " "] name of the track, 
+  "music": (string | int) [default: "T11"] track's music slot, 
+  "special": (string | int) [default: "T11"] track's property slot,
+  "author": (string | list of string) [default: "Nintendo"] track's author(s), 
+  "tags": (list of string) tags list, can be anything ("Retro", "Wii U", "3DS", "Blue", "Purple", ...),
+
+  # other : 
+  "score": (int) [default: -1] track's score (used by MKWFaraphel),
+  "warning": (int) [default: 0] track's warning level : 1 is low, 2 is high, 3 is dolphin only,
+  "since_version": [string | int] since which version of the mod this track is available, 
+  "track_version": [string] track's version,
+  "weight": (int) [default : 1] track's weight (a track with a weight of 7 will be duplicated 7 times),
+  "group": (list of TRACK_STRUCTURE) track group members : if this track is selected, one of its member will be used instead randomly
+
+  # you can add your own parameter to a track, but it will be ignored.
 }
 ```
-- Avoid more than one ' in the track name 
+
+Here is an example with 8-Bit Way from MKWFaraphel :
+```json
+{
+    "name":"8-Bit Way",
+    "author":[
+        "CarryOn",
+        "Whipinsnapper"
+    ],
+    "special":"T11",
+    "music":"T11",
+    "score": 2,
+    "since_version":"0.8",
+    "sha1":"485ffdc676e646f70aa811a365be37617e2be567",
+    "version":"v1",
+    "family":8247,
+    "tags":[
+        "CT Jam"
+    ]
+}
+```
 - Music and special slot can be written in the "T11", "137" or "gPB" format
-- "new" should be false only is the map is a track from Nintendo 
-- "_" in track name will be replaced by a space in the game, but it will be used to find track in ./file/Track-WU8 directory.
-- Score can be between 1 and 3 stars, anything below or egal to 0 will show no star.
-- Warning can be 0, 1 or 2. 0 is normal, 1 is minor bug (star will be orange), 2 is major bug (star will be red)
-- You can put anything in the note section : the track version, lag, error, missing texture, ...
-- Track prefix is often used for the original game of the track (WII U, CTR, ...)
-- Track suffix is often used to specify a track version (Boost, Night, Day)
+
+### Cup structure 
+
+Cup are represented like this :
+```python
+CUP_STRUCTURE = {
+  "name": (string) cup's name,
+  "tracks": (list from 0 to 4 TRACK_STRUCTURE)
+}
+```
+
+Example with the cup "Switch1" from MKWFaraphel:
+```json
+{
+    "name":"Switch1",
+    "locked":false,
+    "tracks":[
+        {
+            "name":"Excitebike adventure",
+            "sha1":"e782de12471731e9bb155eea6872cd5b2303357d",
+        }
+    ]
+}  
+```
+If the cup is not full (tracks list is less than 4 tracks) than it will be filled with the default track (see ct_config structure)
 
 ***
 
 ### ct_config.json structure
 the ct_config structure is the following : 
-```
-{
-  "version": "<mod version>",
-  "cup": {
-    "0": {
-       "locked": false,
-       "name": "<Cup Name>", 
-       "tracks": {
-         "0": TRACK_STRUCT,
-         "1": TRACK_STRUCT,
-         "2": TRACK_STRUCT,
-         "3": TRACK_STRUCT,
-       }
-    }
-    "1": ...
-  },
-  "tracks_list": [
-    TRACK_STRUCT,
-    TRACK_STRUCT,
-    ...
-  ]
+```python
+CTCONFIG_STRUCTURE = {
+  "version": (string) mod's version,
+  "name": (string) mod's name,
+  "nickname": (string) [default: copy "name" value] mod's nickname,
+
+  "game_variant": (string) [default: "01"] mario kart wii are identified by RMCxYY where x is the region and YY the "game variant",
+  "region": (int) region used by your mod for wiimmfi,
+  "cheat_region": (int) region used by your mod for wiimmfi if the track selection tools have been used to modify the installation,
+  "prefix_list": (list of string) list of track tags that correspond to a prefix ("Wii U", "3DS", ...), 
+  "suffix_list": (list of string) list of track tags that correspond to a suffix ("Boost", "Day", "Night", ...),
+  "tags_color": (dict {string: string}) dict associating all tags to a color ({"Wii U": "green", "3DS": "red, ...}),
+  "tag_retro": (string) [default: "Retro"] tag used to determinate if a track is new for the "random: new track" option in the random cup,
+  "default_sort": (string) [default: "name"] track property that will be used to automatically sort the tracks,
+  "add_original_track_prefix": (boolean) [default: true] should the original track get their respective prefix,
+  "swap_original_order": (boolean) [default: true] this option make the original cup layout looks like the original mkwii one,
+  "keep_original_track": (boolean) [default: true] should the original track be keeped or removed,
+  "enable_random_cup": (boolean) [default: true] should the random track cup be enabled,
+
+  "default_track": (TRACK_STRUCTURE) default track used to fill non-complete cup,
+  "cup": (list of CUP_STRUCTURE) list of cups,
+  "tracks_list": (list of TRACK_STRUCTURE) list of unorganized tracks,
+  "arenas": (list of TRACK_STUCTURE) list of arenas
 }
 ```
+for every TRACK_STRUCTURE, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the track folder. For the program to find your track, you have to rename the file "track's sha1.wu8"
 
-with TRACK_STRUCT being the structure of a track, see above.
-- version is the mod version
-- "cup" section is to define track in a specific order, in specific cup.
-- "track_list" section is to define track without specific cup, just add a track in the list and it will be available in the mod. If a automatically generated cup isn't full, empty track named "_" will fill the empty slot.
-- "locked" is used by the installer to know if these tracks need to be ignored in the CTFILE.txt (default track and wiimm cup)
+## cup_icons
+If you want to have custom cup icon, put them in the cup's icons.
+The default cup use mushroom.png, shell.png, flower.png, banana.png, star.png, leaf.png, special.png and lightning.png.
+The random cup use random.png
+For your own cup, use the name you gave them in their definition followed by .png
 
-for every TRACK_STRUCT, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the ./file/Track-WU8/ folder. For the program to find your track, you have to rename the file : PREFIX TRACK_NAME SUFFIX.wu8 (if prefix or suffix isn't used, ignore them and the space next to it.)
+If a cup don't have icon (for example there is no Switch.png for the Switch cup), a default track icon will be generated with the font [Super Mario 256](https://www.dafont.com/fr/super-mario-256.font)
 
-## ./file/cup_icon/
-If you want to have custom cup icon, put them in this directory with the following name : 
-- 0.png to 7.png : original cup icon (cup Mushroom, Banana, Shell, ...)
-- 8.png : random track selection (aka Wiimm's cup)
-- 9.png and next : custom cup icon.
-- left.png and right.png : image used in the menu for the left and right arrow.
-
-If a cup don't have icon (for example there is no 245.png for the cup 246), a default track icon will be generated in the font [Super Mario 256](https://www.dafont.com/fr/super-mario-256.font)
-
-## ./fs.json
-This file contains information about which "subfile" should be replaced in the game. "fs" stand for File Structure.
+## ./file_structure.json
+This file contains information about which "subfile" should be replaced in the game.
 
 You can define which game file should be replaced by which installer file. Syntax : 
-- `"<game file path>": "<installer file path>"` -> game file will be replaced by the installer file (in the ./file/ directory)
-- `"<game directory path>": "<installer file path>"` -> the file in the game directory with the same name as the installer file will be replaced by it.
-- `"<game file path>.szs": { "<szs file path>": "<installer file>", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the installer file. You can use "game file path" or "game directory path" syntax inside 
+- `"game file path": "installer file path"` -> game file will be replaced by the installer file (in the ./file/ directory)
+- `"game directory path": "installer file path"` -> the file in the game directory with the same name as the installer file will be replaced by it.
+- `"game file path.szs": { "szs file path": "installer file", ...}` -> if the file have .szs extension, you can replace the "subfile" inside by the installer file. You can use "game file path" or "game directory path" syntax inside 
 
 example 1 : 
 ```
@@ -130,18 +168,58 @@ For every file that end with _E.szs in GAME_DIRECTORY/files/Scene/UI/, they will
 
 Note: for the moment, installer file path should not have directory.
 
-## ./convert_file.json
-If you need to convert file to a specific format before replacing them in game file, you need to use this file.
-Syntax : 
-```
-{
-  "img": {
-    "<image_file>": "<format and compression>",
-    ...
+## File Process
+
+### bmg extra processing
+You can add / modify text by using file_process. A bmg modifier looks like this :
+```python
+PROCESS_BMG_STRUCTURE = {
+  "mode": ("overwrite_id" | "replace_text") choose the way the text will be replaced,
+  "language": (list of string) [default: all language] letter of the language(s) that will receive(s) this modfication,
+  "data": {
+    # if "overwrite_id" : 
+    "0x1053": "new text" # the text at the id "0x1053" will be replaced by "new text",
+
+    # if "replace_text" : 
+    "Main Menu": "test" # all "Main Menu" text will be replaced by "test"
+    # Note : the installer offer some "macro" to autocatically replace some value that could change : 
+    "Main Menu": "{MOD_NICKNAME} v{MOD_VERSION} {MOD_CUSTOMIZED}"
+    # Here, all "Main Menu" text will be replaced by the value corresponding to the macro. For MKWFaraphel, this would result in
+    # "MKWF vX.XX (custom)" if the track selection option have been used or "MKWF vX.XX" if not
   }
 }
 ```
-image_file is a file inside ./file/ directory, format and compression is the compression used. image_file last extension will be removed after conversion.
+
+## img generator
+You can also generate some simple image with the images generator :
+```python
+PROCESS_IMGLAYER_STRUCTURE = {
+  "type": ("image" | "text" | "color") type of the layer
+  <TODO>
+}
+
+PROCESS_IMGGENERATOR_STRUCTURE = {
+  "width": (int) image's width,
+  "height": (int) image's height,
+  "format": (string) [default: "RGB"] image's format,
+  "color": (list of int) [default: (0, 0, 0)] image's default color,
+  "layers": (list of PROCESS_IMGPLAYER_STRUCTURE) generator layer
+}
+```
+Note : all image generator are associated to the result image path in the ./file_process.json file
+
+## ./file_process.json
+Here how everything assemble in the file_process.json file :
+Syntax : 
+```
+{
+  "bmg": (list of PROCESS_BMG_STRUCTURE),
+  "img_generator": (dict of image path associated with PROCESS_IMGGENERATOR_STRUCTURE),
+  "img_encode": (dict of image path associated with PROCESS_IMGENCODE_STRUCTURE),
+  "placement": (dict of directory identifiant associated with their directory path)
+}
+```
+<TODO>
 
 example : 
 ```
@@ -153,16 +231,3 @@ example :
 }
 ```
 this will convert ./file/savebanner.tpl.png to ./file/savebanner.tpl with RGB565 compression, and convert ./file/ct_icons.tpl.png to ./file/ct_icons.tpl with CMPR compression.
-
-## ./file/lpar-default.txt
-This file is used to define some game parameter such a speed-o-meter, thundercould effect duration, ... see [LPAR (File Format)](http://wiki.tockdom.com/wiki/LPAR#use)
-
-## ./file/img_desc/
-This directory is used by the installer to create custom "boot wiimote warning" image.
-see ./source/patch_img_desc.py
-
-## ./source/definition.py
-This file is a part of the source code, you can change GITHUB_REPOSITORY variable to your fork so that the installer check for update on your fork, and download track from your fork.
-
-## ./version
-This is a json-like file where you can find the installer version, his latest version download link and the updater link.
