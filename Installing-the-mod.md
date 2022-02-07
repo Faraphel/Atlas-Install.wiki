@@ -29,9 +29,9 @@ The normal version should be used only for auto-update where redownloading all t
 
 ## Installation
 1. Unzip MKWF-Install and start MKWF-Install.exe
-2. (optionnal) You can configure the mod with the menu (output format, highlight track from the latest version, remove track with less than 3 stars, sort track by name, score, ...)
+2. (optionnal) You can configure the mod with the menu (output format, track configuration, ...)
 3. Select your Mario Kart Wii ROM with the "..." button.
-4. Press "Do everything" to start the installation (you can also use Extract file to make the installation step by step).
+4. Press "Do everything" to start the installation.
 5. If no error occured, you should have a file called MKWFaraphel in the same directory as your game ROM !
 </details>
 
