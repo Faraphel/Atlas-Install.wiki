@@ -107,7 +107,7 @@ CTCONFIG_STRUCTURE = {
   "cheat_region": (int) region used by your mod for wiimmfi if the track selection tools have been used to modify the installation,
   "prefix_list": (list of string) list of track tags that correspond to a prefix ("Wii U", "3DS", ...), 
   "suffix_list": (list of string) list of track tags that correspond to a suffix ("Boost", "Day", "Night", ...),
-  "tags_color": (dict {string: string}) dict associating all tags to a color ({"Wii U": "green", "3DS": "red, ...}),
+  "tags_color": (dict {string: string}) dict associating all tags to a color ({"Wii U": "green", "3DS": "red", ...}),
   "tag_retro": (string) [default: "Retro"] tag used to determinate if a track is new for the "random: new track" option in the random cup,
   "default_sort": (string) [default: "name"] track property that will be used to automatically sort the tracks,
   "add_original_track_prefix": (boolean) [default: true] should the original track get their respective prefix,
@@ -121,7 +121,7 @@ CTCONFIG_STRUCTURE = {
   "arenas": (list of TRACK_STUCTURE) list of arenas
 }
 ```
-for every TRACK_STRUCTURE, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the track folder. For the program to find your track, you have to rename the file "track's sha1.wu8"
+for every TRACK_STRUCTURE, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the track folder (see [Placement](#Placement)). For the program to find your track, you have to rename the file "track's sha1.wu8"
 </details>
 
 ***
