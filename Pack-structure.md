@@ -72,7 +72,7 @@ CUP_STRUCTURE = {
   "tracks": (list from 0 to 4 TRACK_STRUCTURE)
 }
 ```
-If the cup is not full (tracks list is less than 4 tracks) than it will be filled with the default track (see ct_config structure)
+If the cup is not full (tracks list is less than 4 tracks) than it will be filled with the default track (see [CT_Config structure](#ct_config-structure))
 
 <details>
 <summary>Example with the cup "Switch1" from MKWFaraphel</summary>
