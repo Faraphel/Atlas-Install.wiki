@@ -1,10 +1,15 @@
 # Using MKWF-Install for your own project
 If you want to use this program for your own mod, there's no problem ! You can create your own Pack with this tutorial.
+This tutorial can seem complex, don't hesitate to look at 
+[the structure used by MKWFaraphel](https://github.com/Faraphel/MKWF-Install/tree/dev/Pack/MKWFaraphel) 
+to better understand  or ask on the discord help.
 
 ## CT_Config
-./ct_config.json is one of the most important file in the project : it contains information about the mod version and all the tracks.
+`./<PACK>/ct_config.json` is one of the most important file in the project : it contains information about the mod version and all the tracks.
 
-### Track Structure
+#### Track Structure
+<details>
+
 First, you need to know how track are represented :
 ```python
 TRACK_STRUCTURE = {
@@ -29,8 +34,12 @@ TRACK_STRUCTURE = {
   # you can add your own parameter to a track, but it will be ignored.
 }
 ```
+Note : Music and special slot can be written in the "T11", "137" or "gPB" format
 
-Here is an example with 8-Bit Way from MKWFaraphel :
+
+<details>
+<summary>Example with "8-Bit Way" from MKWFaraphel</summary>
+
 ```json
 {
     "name":"8-Bit Way",
@@ -50,9 +59,11 @@ Here is an example with 8-Bit Way from MKWFaraphel :
     ]
 }
 ```
-- Music and special slot can be written in the "T11", "137" or "gPB" format
+</details>
+</details>
 
-### Cup structure 
+#### Cup structure 
+<details>
 
 Cup are represented like this :
 ```python
@@ -61,8 +72,11 @@ CUP_STRUCTURE = {
   "tracks": (list from 0 to 4 TRACK_STRUCTURE)
 }
 ```
+If the cup is not full (tracks list is less than 4 tracks) than it will be filled with the default track (see ct_config structure)
 
-Example with the cup "Switch1" from MKWFaraphel:
+<details>
+<summary>Example with the cup "Switch1" from MKWFaraphel</summary>
+
 ```json
 {
     "name":"Switch1",
@@ -70,15 +84,17 @@ Example with the cup "Switch1" from MKWFaraphel:
         {
             "name":"Excitebike adventure",
             "sha1":"e782de12471731e9bb155eea6872cd5b2303357d",
-        }
+        },
+        ...
     ]
 }  
 ```
-If the cup is not full (tracks list is less than 4 tracks) than it will be filled with the default track (see ct_config structure)
-
-***
+</details>
+</details>
 
 ### CT_Config structure
+<details>
+
 `./<PACK>/ct_config.json` structure is the following : 
 ```python
 CTCONFIG_STRUCTURE = {
@@ -106,16 +122,13 @@ CTCONFIG_STRUCTURE = {
 }
 ```
 for every TRACK_STRUCTURE, you have to place the tracks file in the .wu8 format (same as .wbz but with .wu8 extension) and put them in the track folder. For the program to find your track, you have to rename the file "track's sha1.wu8"
+</details>
 
-## cup_icons
-If you want to have custom cup icon, put them in the cup's icons.
-- The default cup use mushroom.png, shell.png, flower.png, banana.png, star.png, leaf.png, special.png and lightning.png.
-- The random cup use random.png
-- For your own cup, use the name you gave them in their definition followed by .png
-
-If a cup don't have icon (for example there is no Switch.png for the Switch cup), a default track icon will be generated with the font [Super Mario 256](https://www.dafont.com/fr/super-mario-256.font)
+***
 
 ## File Structure
+<details>
+
 `./<PACK>/file_structure.json` contains information about which "subfile" should be replaced in the game.
 
 You can define which game file should be replaced by which pack's file. Syntax : 
@@ -168,10 +181,29 @@ example 4 :
 For every file that end with _E.szs in `GAME_DIRECTORY/files/Scene/UI/`, they will be extracted and then `/message/Common.bmg` will be replaced by `./<PACK>/file/Common_E.bmg`, and `/message/Menu.bmg` by `./<PACK>/file/Menu_E.bmg`.
 
 Note: for the moment, installer file path should not have directory.
+</details>
+
+*** 
+
+## cup_icons
+<details>
+
+If you want to have custom cup icon, put them in the cup's icons folder (see [Placement](#Placement)).
+- The default cup use mushroom.png, shell.png, flower.png, banana.png, star.png, leaf.png, special.png and lightning.png
+- The random cup use random.png
+- For your own cup, use the name you gave them in their definition followed by .png
+
+If a cup don't have icon (for example there is no Switch.png for the "Switch" cup), a default track icon will be 
+generated with the font [Super Mario 256](https://www.dafont.com/fr/super-mario-256.font)
+</details>
+
+***
 
 ## File Process
 
 ### bmg extra processing
+<details>
+
 You can add / modify text by using file_process. A bmg modifier looks like this :
 ```python
 PROCESS_BMG_STRUCTURE = {
@@ -190,8 +222,11 @@ PROCESS_BMG_STRUCTURE = {
   }
 }
 ```
+</details>
 
-## image generator
+### image generator
+<details>
+
 You can also generate some simple image with the images generator :
 ```python
 PROCESS_IMGLAYER_STRUCTURE = {
@@ -230,7 +265,9 @@ PROCESS_IMGGENERATOR_STRUCTURE = {
 ```
 Note : all image generator are associated to the result image path in the ./file_process.json file
 
-Example with MKWFaraphel : 
+<details>
+<summary>Example with MKWFaraphel</summary>
+
 ```json
 "/generated/strapA_16_9_832x456ge.png": {
     "width": 832,
@@ -243,8 +280,12 @@ Example with MKWFaraphel :
     ]
 }
 ```
+</details>
+</details>
 
-## image encoding
+### image encoding
+<details>
+
 To make image edition easier, the installer allow you to automatically encode an image, it simply need to be declared by :
 ```python
 PROCESS_IMGENCODE_STRUCTURE = {
@@ -254,7 +295,9 @@ PROCESS_IMGENCODE_STRUCTURE = {
 ```
 (in file_process.json, a value corresponding to the file to convert is associated with this dictionnary)
 
-Example with MKWFaraphel : 
+<details>
+<summary>Example with MKWFaraphel</summary> 
+
 ```json
 {
     "/essentials/tt_hatena_64x64.tpl.png": {"format": "TPL.RGB5A3", "dest": "/generated/%N"},
@@ -263,8 +306,12 @@ Example with MKWFaraphel :
 }
 ```
 (the %N used in dest mean the same file name without the extension)
+</details>
+</details>
 
-## Placement
+### Placement
+<details>
+
 you can change the placement of important directory in this section : 
 ```python
 "placement": {
@@ -277,7 +324,9 @@ you can change the placement of important directory in this section :
   }
 ```
 
-Example from MKWFaraphel : 
+<details>
+<summary>Example from MKWFaraphel</summary>
+
 ```json
 "placement": {
     "ct_icons": "/generated/ct_icons.tpl.png",
@@ -288,9 +337,13 @@ Example from MKWFaraphel :
     "track_dir": "/Track-WU8/"
 }
 ```
+</details>
+</details>
 
 ## file_process.json
-Here how everything assemble in the `./<PACK>/file_process.json` file :
+<details>
+
+Here how everything assemble ian the `./<PACK>/file_process.json` file :
 Syntax : 
 ```
 {
@@ -300,3 +353,4 @@ Syntax :
   "placement": (dict of directory identifiant associated with their directory path)
 }
 ```
+</details>
