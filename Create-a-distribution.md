@@ -343,8 +343,7 @@ you can change the placement of important directory in this section :
 ## file_process.json
 <details>
 
-Here how everything assemble ian the `./<PACK>/file_process.json` file :
-Syntax : 
+Here how everything assemble in the `./<PACK>/file_process.json` file :
 ```
 {
   "bmg": (list of PROCESS_BMG_STRUCTURE),
