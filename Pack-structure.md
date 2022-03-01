@@ -179,8 +179,6 @@ example 4 :
 ```
  
 For every file that end with _E.szs in `GAME_DIRECTORY/files/Scene/UI/`, they will be extracted and then `/message/Common.bmg` will be replaced by `./<PACK>/file/Common_E.bmg`, and `/message/Menu.bmg` by `./<PACK>/file/Menu_E.bmg`.
-
-Note: for the moment, installer file path should not have directory.
 </details>
 
 *** 
